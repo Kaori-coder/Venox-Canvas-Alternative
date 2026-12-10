@@ -469,19 +469,26 @@ footer span {
 /* FIX ART PANEL WIDTH */
 
 .hero-layout {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
 }
 
 .art-panel {
-    width: 100% !important;
+    width: 100%;
     min-width: 0;
-    max-width: none !important;
+    max-width: none;
     justify-self: stretch;
     box-sizing: border-box;
 }
-grid-template-columns: 0.9fr 1.1fr !important;
+
+/* RESPONSIVE HERO */
+
+@media (max-width: 900px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+}
 /* OWNER MERCH */
 
 #merch {
@@ -1117,6 +1124,34 @@ grid-template-columns: 0.9fr 1.1fr !important;
       #090909 50%,
       #090909 100%
     ) border-box;
+}
+/* MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+    nav {
+        height: auto;
+        min-height: 80px;
+        padding: 14px 5%;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav .logo {
+        font-size: 18px;
+    }
+
+    nav > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    nav a {
+        margin-left: 0;
+        font-size: 12px;
+    }
 }
 </style>
 </head>
