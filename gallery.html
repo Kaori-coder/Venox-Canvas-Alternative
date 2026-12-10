@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VENOX' CANVAS | Gallery</title>
+
+    <link rel="stylesheet" href="css/gallery.css">
+<style>
+:root {
+    --black: #090909;
+    --pink: #f5a0c2;
+    --white: #ffffff;
+    /* GALLERY BACKGROUND */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        to right,
+        #090909 0%,
+        #090909 50%,
+        #f5a0c2 50%,
+        #f5a0c2 100%
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+}
+/* NAVIGATION */
+
+nav {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--black);
+    border-bottom: 1px solid #ffffff20;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+.gallery-hero {
+    padding: 35px 5%;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.gallery-intro-board {
+    background: var(--black);
+    border: 2px solid #f4a1d0;
+    border-radius: 0 22px 0 22px;
+    padding: 22px 30px;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.gallery-intro-board p {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--pink);
+    margin: 0 0 5px;
+}
+
+.gallery-intro-board h1 {
+    font-size: 32px;
+    margin: 0 0 5px;
+    color: white;
+}
+
+.gallery-intro-board span {
+    font-size: 14px;
+    color: #eee;
+}
+.gallery-nav-board {
+    box-sizing: border-box;
+    width: 70%;
+    min-height: 150px;
+
+    background: var(--black);
+    border: 2px solid #f4a1d0;
+    border-radius: 0 22px 0 22px;
+    padding: 18px 25px
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gallery-nav-board p {
+    color: var(--pink);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+}
+
+.gallery-nav-board a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: color 0.2s;
+    margin-left: 25px;
+}
+
+.gallery-nav-board a:hover {
+    color: var(--pink);
+}
+.gallery-nav-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+@media (max-width: 650px) {
+    .gallery-hero {
+        flex-direction: column;
+    }
+}
+.owner-section {
+    padding: 20px 5% 50px;
+}
+
+.owner-board {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--black);
+    border: 2px solid #f4a1d0;
+    border-radius: 0 25px 0 25px;
+    padding: 35px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.owner-heading {
+    margin-bottom: 35px;
+}
+
+.owner-heading > span {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.owner-heading h2 {
+    color: white;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.owner-heading p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.owner-category {
+    margin-top: 30px;
+}
+
+.category-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(244,161,208,0.4);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+}
+
+.category-heading h3 {
+    color: var(--pink);
+    font-size: 20px;
+    margin: 0;
+}
+
+.category-heading span {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.owner-art-grid,
+.owner-sketch-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 650px) {
+    .owner-board {
+        padding: 22px;
+    }
+
+    .owner-art-grid,
+    .owner-sketch-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .owner-heading h2 {
+        font-size: 25px;
+    }
+}
+.gallery-collection {
+    padding: 20px 5% 35px;
+}
+
+.collection-board {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--black);
+    border: 2px solid #f4a1d0;
+    border-radius: 0 25px 0 25px;
+    padding: 35px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.collection-heading {
+    margin-bottom: 30px;
+}
+
+.collection-heading > span {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.collection-heading h2 {
+    color: white;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.collection-heading p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.collection-art-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 650px) {
+    .collection-board {
+        padding: 22px;
+    }
+
+    .collection-heading h2 {
+        font-size: 23px;
+    }
+
+    .collection-art-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.collection-sub-board {
+    background: #171321;
+    border: 1px solid rgba(244,161,208,0.35);
+    border-radius: 12px;
+    padding: 35px;
+    margin-top: 45px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.artwork-card {
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 95%;
+
+    background: #211b29;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(244,161,208,0.25);
+}
+
+.artwork-card img {
+    display: block;
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 520px;
+
+    object-fit: contain;
+}
+
+.artwork-info {
+    padding: 12px;
+}
+
+.artwork-info h3 {
+    color: white;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.artwork-info span {
+    color: #f4a1d0;
+    font-size: 11px;
+}
+.artwork-scroll {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 10px 0 18px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+}
+
+.artwork-scroll .artwork-card {
+    flex: 0 0 auto;
+    max-width: 90%;
+    scroll-snap-align: start;
+}
+
+.artwork-scroll::-webkit-scrollbar {
+    height: 7px;
+}
+
+.artwork-scroll::-webkit-scrollbar-track {
+    background: #211b29;
+    border-radius: 10px;
+}
+
+.artwork-scroll::-webkit-scrollbar-thumb {
+    background: #f4a1d0;
+    border-radius: 10px;
+}
+
+.artwork-scroll::-webkit-scrollbar-thumb:hover {
+    background: #ffb9df;
+}
+/* COMMUNITY CREATOR ARCHIVE */
+
+.community-artists {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.community-artist {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 35px;
+}
+
+.artist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(244,161,208,0.25);
+}
+
+.artist-number {
+    color: #f4a1d0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.artist-heading h3 {
+    color: white;
+    font-size: 23px;
+    margin: 8px 0;
+    letter-spacing: 1px;
+}
+
+.artist-heading p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 0;
+}
+
+.artist-status {
+    color: #f4a1d0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .community-artist {
+        padding: 22px;
+    }
+
+    .artist-heading h3 {
+        font-size: 18px;
+    }
+
+    .artist-status {
+        font-size: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">VENOX'<span>CANVAS</span>
+        <img src="assets/discord/LilHeart.png" alt="logo">
+    </div>
+
+    <div>
+        <a href="index.html">Home ↗</a>
+        <a href="index.html#characters">Characters</a>
+        <a href="index.html#merch & commission">Products & Service</a>
+        <a href="index.html#socials">Socials</a>
+        <a href="https://discord.gg/venoxarts">
+            Discord ↗
+        </a>
+    </div>
+</nav>
+    <main>
+        <section class="gallery-hero">
+    <div class="gallery-intro-board">
+        <p>THE ART COLLECTION</p>
+        <h1>THE GALLERY.</h1>
+        <span>Every art tells a story.</span>
+    </div>
+    <nav class="gallery-nav-board">
+    <p>EXPLORE GALLERY</p>
+
+    <div>
+    <a href="#owners">
+        OWNER'S COLLECTION <span>↗</span>
+    </a>
+
+    <a href="#fanarts">
+        FANART COLLECTION <span>↗</span>
+    </a>
+
+    <a href="#community">
+        COMMUNITY COLLECTION <span>↗</span>
+    </a>
+</div>
+</nav>
+</section>
+<section class="gallery-content">
+            <!-- Artwork gallery goes here -->
+        </section>
+    </main>
+    <section class="owner-section" id="owners">
+
+    <div class="owner-board">
+
+        <div class="owner-heading">
+            <span>01 / OWNER'S COLLECTION</span>
+            <h2>THE VENOX ARCHIVE</h2>
+            <p>A collection of original artworks and creative sketches!</p>
+        </div>
+
+        <div class="owner-category">
+            <div class="category-heading">
+                <h3>01 — ART</h3>
+                <span>FINISHED WORKS</span>
+            </div>
+
+            <div class="owner-art-grid">
+                <!-- Artwork images go here -->
+            <div class="artwork-scroll">
+    <div class="artwork-card">
+        <img src="assets/discord/DadVenox_001.png" alt="Artwork 1">
+        <div class="artwork-info">
+            <h3>Beautiful in your own way</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+
+    <div class="artwork-card">
+        <img src="DadVenox_002.png" alt="Artwork 2">
+        <div class="artwork-info">
+            <h3>Comfortably stylish</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+
+    <div class="artwork-card">
+        <img src="assets/discord/DadVenox_003.png" alt="Artwork 3">
+        <div class="artwork-info">
+            <h3>On the beach</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/DadVenox_004.png" alt="Artwork 4">
+        <div class="artwork-info">
+            <h3>Maid Tsumigi</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/DadVenox_005.png" alt="Artwork 5">
+        <div class="artwork-info">
+            <h3>Model</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/DadVenox_006.png" alt="Artwork 6">
+        <div class="artwork-info">
+            <h3>Venox (Rem Edition)</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+
+        <div class="owner-category">
+            <div class="category-heading">
+                <h3>02 — SKETCHES</h3>
+                <span>WORK IN PROGRESS</span>
+            </div>
+
+            <div class="owner-sketch-grid">
+                <!-- Sketch images go here -->
+                <div class="artwork-scroll">
+    <div class="artwork-card">
+        <img src="assets/discord/Sketch_001.png" alt="Artwork 1">
+        <div class="artwork-info">
+            <h3>Sketch</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+
+    <div class="artwork-card">
+        <img src="assets/discord/Sketch_002.png" alt="Artwork 2">
+        <div class="artwork-info">
+            <h3>Sketch</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+
+    <div class="artwork-card">
+        <img src="assets/discord/Sketch_003.png" alt="Artwork 3">
+        <div class="artwork-info">
+            <h3>Sketch</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Sketch_004.png" alt="Artwork 4">
+        <div class="artwork-info">
+            <h3>DEAR GOD IT'S ALL SKETCHES</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Sketch_005.png" alt="Artwork 5">
+        <div class="artwork-info">
+            <h3>What the...</h3>
+            <span>by DadVenox (@venox_arts)</span>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section class="gallery-collection" id="fanarts">
+    <div class="collection-board">
+
+        <div class="collection-heading">
+            <span>02 / FANART COLLECTION</span>
+            <h2>MADE WITH ADMIRATION</h2>
+            <p>Fan-created artwork inspired by Venox's characters and universe!</p>
+        </div>
+
+        <div class="collection-art-grid">
+            <!-- Fanart images go here -->
+            <div class="artwork-scroll">
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_001.png" alt="Artwork 1">
+        <div class="artwork-info">
+            <h3>Bunnynox</h3>
+            <span>by Momo (@momodachi_)</span>
+        </div>
+    </div>
+
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_002.png" alt="Artwork 2">
+        <div class="artwork-info">
+            <h3>I guess bro</h3>
+            <span>by Momo (@momodachi_)</span>
+        </div>
+    </div>
+
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_003.png" alt="Artwork 3">
+        <div class="artwork-info">
+            <h3>Menacing Tsumigi</h3>
+            <span>by Momo (@momodachi_)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_004.png" alt="Artwork 4">
+        <div class="artwork-info">
+            <h3>Cute fanart</h3>
+            <span>by TylerEggans(@egg_ans)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_005.png" alt="Artwork 5">
+        <div class="artwork-info">
+            <h3>LilVenox</h3>
+            <span>by Unknown (@hos_unknown)</span>
+        </div>
+    </div>
+     <div class="artwork-card">
+        <img src="assets/discord/Fanart_006.png" alt="Artwork 6">
+        <div class="artwork-info">
+            <h3>Venox in bunny suit</h3>
+            <span>by Jef (@dinojeffytofficial)</span>
+        </div>
+    </div>
+     <div class="artwork-card">
+        <img src="assets/discord/Fanart_007.png" alt="Artwork 7">
+        <div class="artwork-info">
+            <h3>Sukunox??</h3>
+            <span>by Jef (@dinojeffytofficial)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_008.png" alt="Artwork 8">
+        <div class="artwork-info">
+            <h3>Ruin exploration</h3>
+            <span>by Shi lowest (@shi_lowest)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_009.png" alt="Artwork 9">
+        <div class="artwork-info">
+            <h3>Where is this? Calabi-Yau manifoid?</h3>
+            <span>by aoco (@.aoco.)</span>
+        </div>
+    </div>
+    <div class="artwork-card">
+        <img src="assets/discord/Fanart_010.png" alt="Artwork 10">
+        <div class="artwork-info">
+            <h3>One and done</h3>
+            <span>by Jef (@dinojeffytofficial)</span>
+        </div>
+    </div>
+</div>
+        </div>
+
+    </div>
+</section>
+<section class="gallery-collection" id="community">
+    <div class="collection-board">
+
+        <div class="collection-heading">
+            <span>COMMUNITY COLLECTION</span>
+            <h2>CREATORS' ARCHIVE</h2>
+            <p>A collection of artworks contributed by our extraordinary community members!</p>
+        </div>
+
+        <div class="community-artists">
+
+            <!-- ARTIST 01 -->
+            <div class="collection-sub-board community-artist">
+
+                <div class="artist-heading">
+                    <div>
+                        <span class="artist-number">01 / CONTRIBUTOR</span>
+                        <h3>Momo (@momodachi_)</h3>
+                        <p>Featured community artist</p>
+                    </div>
+                    <span class="artist-status">FEATURED ARTIST</span>
+                </div>
+
+                <div class="artwork-scroll">
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/Momo_001.png"
+                             alt="Artwork by Artist 01">
+                        <div class="artwork-info">
+                            <h3>Tea</h3>
+                            <span>by Momo (@momodachi_)</span>
+                        </div>
+                    </div>
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/Momo_002.png"
+                             alt="Artwork by Artist 01">
+                        <div class="artwork-info">
+                            <h3>Miku Nakano</h3>
+                            <span>by Momo (@momodachi_)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Momo_003.png"
+                             alt="Artwork by Artist 01">
+                        <div class="artwork-info">
+                            <h3>Stelle De Lune</h3>
+                            <span>by Momo (@momodachi_)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Momo_004.png"
+                             alt="Artwork by Artist 01">
+                        <div class="artwork-info">
+                            <h3>In style (WIP)</h3>
+                            <span>by Momo (@momodachi_)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ARTIST 02 -->
+            <div class="collection-sub-board community-artist">
+
+                <div class="artist-heading">
+                    <div>
+                        <span class="artist-number">02 / CONTRIBUTOR</span>
+                        <h3>aoco (@.aoco.)</h3>
+                        <p>Featured community artist</p>
+                    </div>
+                    <span class="artist-status">COMMUNITY ARTIST</span>
+                </div>
+
+                <div class="artwork-scroll">
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/aoco_001.png"
+                             alt="Artwork by Artist 02">
+                        <div class="artwork-info">
+                            <h3>Aocognito</h3>
+                            <span>by aoco (@.aoco.)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/aoco_002.png"
+                             alt="Artwork by Artist 02">
+                        <div class="artwork-info">
+                            <h3>Hatsune Miku sailor</h3>
+                            <span>by aoco (@.aoco.)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/aoco_003.png"
+                             alt="Artwork by Artist 02">
+                        <div class="artwork-info">
+                            <h3>Shiroko speedsketch</h3>
+                            <span>by aoco (@.aoco.)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/aoco_004.png"
+                             alt="Artwork by Artist 02">
+                        <div class="artwork-info">
+                            <h3>Osage, innit?</h3>
+                            <span>by aoco (@.aoco.)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/aoco_005.png"
+                             alt="Artwork by Artist 02">
+                        <div class="artwork-info">
+                            <h3>Two sides of a dime</h3>
+                            <span>by aoco (@.aoco.)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- ADD MORE ARTISTS BELOW -->
+            <!-- ARTIST 03 -->
+            <div class="collection-sub-board community-artist">
+
+                <div class="artist-heading">
+                    <div>
+                        <span class="artist-number">03 / CONTRIBUTOR</span>
+                        <h3>Noir (@tenet_0000)</h3>
+                        <p>Featured community artist</p>
+                    </div>
+                    <span class="artist-status">COMMUNITY ARTIST</span>
+                </div>
+
+                <div class="artwork-scroll">
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/Noir_001.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Lux #1</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Noir_002.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Lux #2</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Noir_003.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Lux #3 (Too many Lux pls stop)</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Noir_004.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Family time</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Noir_005.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Moff</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Noir_006.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Succubus</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Noir_007.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>The veteran</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Noir_008.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Agent 001</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Noir_009.png"
+                             alt="Artwork by Artist 03">
+                        <div class="artwork-info">
+                            <h3>Bizarre Wizard</h3>
+                            <span>by Noir (@tenet_0000)</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- ADD MORE ARTISTS BELOW -->
+            <!-- ARTIST 04 -->
+            <div class="collection-sub-board community-artist">
+                <div class="artist-heading">
+                    <div>
+                        <span class="artist-number">04 / CONTRIBUTOR</span>
+                        <h3>Basil (@basil.maybe)</h3>
+                        <p>Featured community artist</p>
+                    </div>
+                    <span class="artist-status">COMMUNITY ARTIST</span>
+                </div>
+
+                <div class="artwork-scroll">
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/Basil_001.png"
+                             alt="Artwork by Artist 04">
+                        <div class="artwork-info">
+                            <h3>David Martinez</h3>
+                            <span>by Basil (@basil.maybe)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Basil_002.png"
+                             alt="Artwork by Artist 04">
+                        <div class="artwork-info">
+                            <h3>Maki Zen'in</h3>
+                            <span>by Basil (@basil.maybe)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Basil_003.png"
+                             alt="Artwork by Artist 04">
+                        <div class="artwork-info">
+                            <h3>Nobara Kugisaki</h3>
+                            <span>by Basil (@basil.maybe)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Basil_004.png"
+                             alt="Artwork by Artist 04">
+                        <div class="artwork-info">
+                            <h3>Higurama The Lawyer</h3>
+                            <span>by Basil (@basil.maybe)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Basil_005.png"
+                             alt="Artwork by Artist 04">
+                        <div class="artwork-info">
+                            <h3>(D)avid</h3>
+                            <span>by Basil (@basil.maybe)</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- ARTIST 05 -->
+            <div class="collection-sub-board community-artist">
+                <div class="artist-heading">
+                    <div>
+                        <span class="artist-number">05 / CONTRIBUTOR</span>
+                        <h3>Jef (@dinojeffytofficial)</h3>
+                        <p>Featured community artist</p>
+                    </div>
+                    <span class="artist-status">COMMUNITY ARTIST</span>
+                </div>
+
+                <div class="artwork-scroll">
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/Jef_001.png"
+                             alt="Artwork by Artist 05">
+                        <div class="artwork-info">
+                            <h3>Foxy</h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Jef_002.png"
+                             alt="Artwork by Artist 05">
+                        <div class="artwork-info">
+                            <h3>Dinosaur</h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Jef_003.png"
+                             alt="Artwork by Artist 05">
+                        <div class="artwork-info">
+                            <h3>Dayum</h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Jef_004.png"
+                             alt="Artwork by Artist 05">
+                        <div class="artwork-info">
+                            <h3></h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/Jef_005.png"
+                             alt="Artwork by Artist 05">
+                        <div class="artwork-info">
+                            <h3></h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Jef_006.png"
+                             alt="Artwork by Artist 05">
+                        <div class="artwork-info">
+                            <h3>Jef is listening (I'm scared)</h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/Jef_007.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Quick sleep</h3>
+                            <span>by Jef (@dinojeffytofficial)</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- ARTIST 06 -->
+            <div class="collection-sub-board community-artist">
+                <div class="artist-heading">
+                    <div>
+                        <span class="artist-number">06 / CONTRIBUTOR</span>
+                        <h3>Lully (@nullwashere1)</h3>
+                        <p>Featured community artist</p>
+                    </div>
+                    <span class="artist-status">COMMUNITY ARTIST</span>
+                </div>
+
+                <div class="artwork-scroll">
+
+                    <div class="artwork-card">
+                        <img src="assets/discord/nully_001.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Yay, cookie</h3>
+                            <span>by Lully (@nullwashere1)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/nully_002.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Love the Bocchi</h3>
+                            <span>by Lully (@nullwashere1)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/nully_003.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Ready for Christmas</h3>
+                            <span>by Lully (@nullwashere1)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/nully_004.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Such a cutie</h3>
+                            <span>by Lully (@nullwashere1)</span>
+                    </div>
+                </div>
+                     <div class="artwork-card">
+                        <img src="assets/discord/nully_005.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Bored~</h3>
+                            <span>by Lully (@nullwashere1)</span>
+                        </div>
+                    </div>
+                    <div class="artwork-card">
+                        <img src="assets/discord/nully_006.png"
+                             alt="Artwork by Artist 06">
+                        <div class="artwork-info">
+                            <h3>Natalia got too many glasses!</h3>
+                            <span>by Lully (@nullwashere1)</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+    <script src="js/gallery.js"></script>
+</body>
+</html>
