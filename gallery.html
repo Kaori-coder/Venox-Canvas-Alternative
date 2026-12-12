@@ -457,6 +457,46 @@ body > nav > div:not(.logo) {
     flex-wrap: wrap;
     gap: 12px 20px;
 }
+@media (max-width: 650px) {
+
+    /* Gallery hero */
+    .gallery-hero {
+        flex-direction: column;
+        width: 100%;
+        padding: 25px 5%;
+        gap: 18px;
+    }
+
+    .gallery-intro-board {
+        width: 100%;
+        flex: none;
+        padding: 22px;
+    }
+
+    /* Navigation full width */
+    .gallery-nav-board {
+        width: 100%;
+        flex: none;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    /* Three separate rows */
+    .gallery-nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .gallery-nav-links a {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+        text-align: center;
+    }
+}
 </style>
 </head>
 
