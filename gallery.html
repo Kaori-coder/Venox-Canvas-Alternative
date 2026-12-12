@@ -39,7 +39,7 @@ body {
 }
 /* NAVIGATION */
 
-nav {
+body > nav {
     height: 80px;
     padding: 0 8%;
     display: flex;
@@ -60,10 +60,10 @@ nav {
     color: var(--pink);
 }
 
-nav a {
+body > nav a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
+    margin-left: 0;
     font-size: 14px;
 }
 .logo {
@@ -122,7 +122,7 @@ nav a {
     background: var(--black);
     border: 2px solid #f4a1d0;
     border-radius: 0 22px 0 22px;
-    padding: 18px 25px
+    padding: 18px 25px;
 
     display: flex;
     flex-direction: column;
@@ -450,6 +450,13 @@ nav a {
         font-size: 8px;
     }
 }
+body > nav > div:not(.logo) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
 </style>
 </head>
 
@@ -481,7 +488,7 @@ nav a {
     <nav class="gallery-nav-board">
     <p>EXPLORE GALLERY</p>
 
-    <div>
+    <div class="gallery-nav-links">
     <a href="#owners">
         OWNER'S COLLECTION <span>↗</span>
     </a>
