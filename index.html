@@ -1163,7 +1163,7 @@ html {
 <!-- NAVIGATION -->
 
 <nav>
-    <div class="logo">VENOX'<span>CANVAS</span>
+    <div class="logo" id="musicToggle" role="button" tabindex="0" aria-label="Play or pause soundtrack">VENOX'<span>CANVAS</span>
         <img src="assets/discord/LilHeart.png" alt="logo">
     </div>
 
@@ -1537,6 +1537,9 @@ html {
 
   </div>
 </div>
+<audio id="backgroundMusic" preload="auto" loop>
+    <source src="assets/music/Herta (Multiverse Vistas 2025)_Mix_inst.mp3" type="audio/mpeg">
+</audio>
 <script>
     let currentCharacter = 0;
 
@@ -1585,6 +1588,69 @@ function toggleOthers() {
   arrow.textContent = panel.classList.contains("open")
     ? "－"
     : "＋";
+}
+const audio = document.getElementById("backgroundMusic");
+const toggle = document.getElementById("musicToggle");
+
+const savedTime = Number(sessionStorage.getItem("musicTime") || 0);
+const wasPlaying = sessionStorage.getItem("musicPlaying") === "true";
+
+let restoring = wasPlaying;
+
+function updateMusicState() {
+    sessionStorage.setItem("musicPlaying", String(!audio.paused));
+}
+
+function playMusic() {
+    audio.play()
+        .then(() => {
+            updateMusicState();
+        })
+        .catch(() => {
+            sessionStorage.setItem("musicPlaying", "false");
+        });
+}
+
+function toggleMusic() {
+    if (audio.paused) {
+        playMusic();
+    } else {
+        audio.pause();
+        updateMusicState();
+    }
+}
+
+toggle.addEventListener("click", toggleMusic);
+
+toggle.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleMusic();
+    }
+});
+
+audio.addEventListener("play", updateMusicState);
+audio.addEventListener("pause", updateMusicState);
+
+audio.addEventListener("loadedmetadata", () => {
+    if (savedTime > 0 && savedTime < audio.duration) {
+        audio.currentTime = savedTime;
+    }
+
+    if (restoring) {
+        restoring = false;
+        playMusic();
+    }
+});
+
+window.addEventListener("pagehide", () => {
+    sessionStorage.setItem("musicTime", String(audio.currentTime));
+    sessionStorage.setItem("musicPlaying", String(!audio.paused));
+});
+
+// Khôi phục nhạc khi chuyển trang
+if (savedTime > 0 || wasPlaying) {
+    audio.load();
 }
 </script>
 </body>
