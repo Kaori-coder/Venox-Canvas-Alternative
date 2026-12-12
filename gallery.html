@@ -500,7 +500,7 @@ body > nav > div:not(.logo) {
 /* MOBILE NAVIGATION */
 
 @media (max-width: 600px) {
-    nav {
+    body > nav {
         height: auto;
         min-height: 80px;
         padding: 14px 5%;
@@ -509,18 +509,18 @@ body > nav > div:not(.logo) {
         gap: 12px;
     }
 
-    nav .logo {
+    body > nav .logo {
         font-size: 18px;
     }
 
-    nav > div {
+    body > nav > div:not(.logo) {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 10px 16px;
     }
 
-    nav a {
+    body > nav a {
         margin-left: 0;
         font-size: 12px;
     }
