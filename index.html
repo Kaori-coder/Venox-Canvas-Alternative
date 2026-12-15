@@ -1156,6 +1156,49 @@ footer span {
 html {
     scroll-behavior: smooth;
 }
+/* FAMILY CHARACTER LAYOUT */
+
+.oc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    width: 100%;
+    max-width: none;
+    margin: 35px auto 0;
+}
+
+.family-parents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.family-children {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+    .family-children {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .family-parents,
+    .family-children {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 <body>
@@ -1290,48 +1333,67 @@ html {
 
         <div class="oc-grid">
 
-            <div class="oc-card" onclick="openCharacters(0)">
-                <div class="oc-image">
-                    <img src="assets/discord/Yasuo.png" alt='Yasuo'>
-                </div>
-                <div class="oc-info">
-                    <h3>Yasuo</h3>
-                    <p>An anonymous face with
-                    an untold story.</p>
-                </div>
-            </div>
+    <!-- PARENTS -->
+    <div class="family-parents">
 
-            <div class="oc-card" onclick="openCharacters(1)">
-                <div class="oc-image">
-                    <img src="assets/discord/Tsumigi.png" alt='Tsumigi'>
-                </div>
-                <div class="oc-info">
-                    <h3>Tsumigi</h3>
-                    <p>The composed, the imposing, and a mystery.</p>
-                </div>
+        <div class="oc-card" onclick="openCharacters(3)">
+            <div class="oc-image">
+                <img src="assets/discord/DadVenox.png" alt="DadVenox">
             </div>
-
-            <div class="oc-card" onclick="openCharacters(2)">
-                <div class="oc-image">
-                    <img src="assets/discord/Venox.png" alt='Venox'>
-                </div>
-                <div class="oc-info">
-                    <h3>Venox</h3>
-                    <p>More lore than anyone
-                    can possibly handle.</p>
-                </div>
+            <div class="oc-info">
+                <h3>DadVenox</h3>
+                <p>The Owner.</p>
             </div>
-            <div class="oc-card character-four" onclick="openCharacters(3)">
-    <div class="oc-image">
-        <img src="assets/discord/DadVenox.png" alt="DadVenox">
-    </div>
-    <div class="oc-info">
-        <h3>DadVenox</h3>
-        <p>The Owner.</p>
-    </div>
-</div>
-
         </div>
+
+        <div class="oc-card" onclick="openCharacters(4)">
+            <div class="oc-image">
+                <img src="assets/discord/MomVenox.png" alt="MomVenox">
+            </div>
+            <div class="oc-info">
+                <h3>MomVenox</h3>
+                <p>Mom of three children.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHILDREN -->
+    <div class="family-children">
+
+        <div class="oc-card" onclick="openCharacters(1)">
+            <div class="oc-image">
+                <img src="assets/discord/Tsumigi.png" alt="Tsumigi">
+            </div>
+            <div class="oc-info">
+                <h3>Tsumigi</h3>
+                <p>The composed, the imposing, and a mystery.</p>
+            </div>
+        </div>
+
+        <div class="oc-card" onclick="openCharacters(2)">
+            <div class="oc-image">
+                <img src="assets/discord/Venox.png" alt="Venox">
+            </div>
+            <div class="oc-info">
+                <h3>Venox</h3>
+                <p>More lore than anyone can possibly handle.</p>
+            </div>
+        </div>
+
+        <div class="oc-card" onclick="openCharacters(0)">
+            <div class="oc-image">
+                <img src="assets/discord/Yasuo.png" alt="Yasuo">
+            </div>
+            <div class="oc-info">
+                <h3>Yasuo</h3>
+                <p>An anonymous face with an untold story.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
     </div>
 </section>
 
@@ -1450,7 +1512,7 @@ html {
 
     <div class="board-header">
       <span>VENOX' CANVAS</span>
-      <span id="characterCounter">01 / 04</span>
+      <span id="characterCounter">01 / 05</span>
     </div>
 
     <div class="character-slides">
@@ -1525,6 +1587,24 @@ html {
           </p>
         </div>
       </div>
+      <div class="character-slide">
+    <div class="slide-image">
+        <img src="assets/discord/MomVenox.png" alt="MomVenox">
+    </div>
+
+    <div class="slide-info">
+        <span>CHARACTER 05</span>
+        <h1>MomVenox</h1>
+        <h3>A story waiting to be discovered.</h3>
+        <p>
+            Status: Mom of three children <br>
+            Origin: DadVenox's house <br>
+            Age: Same as DadVenox <br>
+            The only person who can counter DadVenox <br>
+            Fun fact: Spawned the latest but has the most influence in the house
+        </p>
+    </div>
+</div>
 
     </div>
 
@@ -1532,7 +1612,7 @@ html {
       <button onclick="changeCharacter(-1)">‹</button>
       <div class="board-dots" id="boardDots">
         <span class="selected"></span>
-        <span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
       </div>
       <button onclick="changeCharacter(1)">›</button>
     </div>
