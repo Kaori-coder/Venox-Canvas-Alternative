@@ -1228,6 +1228,63 @@ html {
         display: none;
     }
 }
+/* SECRET PIXEL */
+
+.secret-pixel {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+.secret-pixel::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    top: 7px;
+    left: 7px;
+    background: #ffffff;
+}
+
+.secret-pixel:hover::after {
+    background: var(--pink);
+}
+
+.memory-secret {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.96);
+}
+
+.memory-secret.show {
+    display: flex;
+    animation: memoryFade 1s ease;
+}
+
+.memory-secret p {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 3vw, 23px);
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 20px;
+}
+
+@keyframes memoryFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
 </style>
 </head>
 <body>
@@ -1651,6 +1708,15 @@ html {
 <audio id="backgroundMusic" preload="auto" loop>
     <source src="assets/music/Herta (Multiverse Vistas 2025)_Mix_Inst.mp3" type="audio/mpeg">
 </audio>
+<button
+    class="secret-pixel"
+    id="secretPixel"
+    aria-label=" "
+></button>
+
+<div class="memory-secret" id="memorySecret">
+    <p>There are still missing memories</p>
+</div>
 <script>
     let currentCharacter = 0;
 
@@ -1787,6 +1853,22 @@ function createSnowflake() {
 }
 
 setInterval(createSnowflake, 250);
+const secretPixel = document.getElementById("secretPixel");
+const memorySecret = document.getElementById("memorySecret");
+
+secretPixel.addEventListener("click", () => {
+    memorySecret.classList.add("show");
+});
+
+memorySecret.addEventListener("click", () => {
+    memorySecret.classList.remove("show");
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        memorySecret.classList.remove("show");
+    }
+});
 </script>
 </body>
 </html>
