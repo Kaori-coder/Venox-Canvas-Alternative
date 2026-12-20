@@ -527,6 +527,34 @@ body > nav > div:not(.logo) {
         font-size: 12px;
     }
 }
+/* SNOW EFFECT */
+
+.snowflake {
+    position: fixed;
+    top: -15px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    user-select: none;
+    z-index: 9999;
+    animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake {
+        display: none;
+    }
+}
 </style>
 </head>
 
@@ -1265,6 +1293,30 @@ window.addEventListener("pagehide", () => {
 if (savedTime > 0 || wasPlaying) {
     audio.load();
 }
+/* SNOW GENERATOR */
+
+function createSnowflake() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 10 + 8) + "px";
+    snow.style.opacity = Math.random() * 0.5 + 0.3;
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnowflake, 250);
     </script>
 </body>
 </html>
